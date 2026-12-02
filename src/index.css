@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root, .theme-dark {
+    --c-obsidian: 11 11 11; --c-charcoal: 20 20 20; --c-footer: 8 8 8;
+    --c-white: 255 255 255; --c-n200: 229 229 229; --c-n300: 212 212 212;
+    --c-n400: 163 163 163; --c-n500: 115 115 115; --c-n600: 82 82 82;
+    --c-gold: 212 175 55; --c-gold-light: 241 214 122;
+    --gold-grad: linear-gradient(100deg, #9C7C1F 0%, #F1D67A 30%, #D4AF37 50%, #FFF1B8 65%, #B8922A 100%);
+    --pattern-a: rgba(212,175,55,0.08); --pattern-b: rgba(212,175,55,0.05);
+    color-scheme: dark;
+  }
+  html.light {
+    --c-obsidian: 250 246 238; --c-charcoal: 255 253 248; --c-footer: 243 236 222;
+    --c-white: 30 22 12; --c-n200: 52 42 30; --c-n300: 70 58 44;
+    --c-n400: 98 84 66; --c-n500: 122 107 88; --c-n600: 140 124 104;
+    --c-gold: 154 116 22; --c-gold-light: 126 92 14;
+    --gold-grad: linear-gradient(100deg, #6E5110 0%, #A8801E 35%, #8A6512 55%, #C29A2E 70%, #6E5110 100%);
+    --pattern-a: rgba(154,116,22,0.12); --pattern-b: rgba(154,116,22,0.07);
+    color-scheme: light;
+  }
+  html.light .theme-dark { color-scheme: dark; }
+  html.theme-anim, html.theme-anim * { transition: background-color .4s ease, border-color .4s ease, color .4s ease !important; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { @apply bg-obsidian text-neutral-200 font-sans antialiased; }
+  .theme-dark { color: rgb(var(--c-n200)); }
+  ::selection { background: rgba(212, 175, 55, 0.35); color: #fff; }
+  input[type='range'] { accent-color: rgb(var(--c-gold)); }
+}
+
+@layer components {
+  .gold-text {
+    background: var(--gold-grad);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .panel { @apply bg-charcoal border border-gold/20 rounded-2xl; }
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold text-ink transition-all duration-300;
+    background: linear-gradient(110deg, #B8922A, #F1D67A 45%, #D4AF37 60%, #9C7C1F);
+    background-size: 200% 100%;
+  }
+  .btn-gold:hover { background-position: 100% 0; box-shadow: 0 10px 40px -10px rgba(212,175,55,0.6); transform: translateY(-1px); }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-gold/70 px-5 py-2.5 font-medium text-gold transition-all duration-300 hover:bg-gold hover:text-ink;
+  }
+  .eyebrow { @apply font-sans text-xs font-semibold uppercase tracking-[0.35em] text-gold/80; }
+  .section-title { @apply font-royal text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl; }
+  .field {
+    @apply w-full rounded-xl border border-gold/20 bg-obsidian/70 px-4 py-3 text-sm text-white placeholder:text-neutral-500 outline-none transition focus:border-gold/70 focus:ring-2 focus:ring-gold/20;
+  }
+  .label { @apply mb-2 block text-xs font-semibold uppercase tracking-widest text-neutral-400; }
+  .mughal-pattern {
+    background-image:
+      radial-gradient(circle at 50% 50%, var(--pattern-a) 0 2px, transparent 3px),
+      radial-gradient(circle at 0 0, var(--pattern-b) 0 1px, transparent 2px);
+    background-size: 28px 28px, 14px 14px;
+  }
+}
